@@ -37,4 +37,7 @@ $(function(){
  $('#resetFilters').on('click',function(){$('.side-category').prop('checked',false);$('#maxPrice,#searchInput').val('');$('#sortSelect').val('default');category='همه';$('.filter-btn').removeClass('active').first().addClass('active');renderProducts()});
  $('#checkoutForm').on('submit',function(e){e.preventDefault();if(!Object.keys(cart).length){alert('سبد خرید خالی است.');return;}$('#checkoutSuccess').show().text('اطلاعات وارد شد؛ این نسخه نمایشی است و سفارش به فروشنده ارسال نشده است. برای ثبت واقعی سفارش باید سایت به بک‌اند یا سرویس سفارش متصل شود.');});
  save();renderProducts();
+ 
+{id:9,name:'خط زن وی جی آر مدل 906',cat:'ماشین اصلاح',price:6700000,img:'assets/Annotation 2026-12-18 172906.png',tag:'جدید'},
+
 });
