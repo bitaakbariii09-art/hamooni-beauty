@@ -8,7 +8,24 @@ $(function(){
   {id:6,name:'اتو مو صفحه پهن',cat:'اتو مو',price:2790000,img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=900',tag:'پیشنهاد ویژه'},
   {id:7,name:'فر کننده مخروطی مو',cat:'فر کننده مو',price:2890000,img:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900',tag:''},
   {id:8,name:'برس حرارتی حجم‌دهنده',cat:'برس حرارتی',price:2180000,img:'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=900',tag:''},
-  {id:9,name:'خط زن وی جی آر مدل 906',cat:'ماشین اصلاح',price:6700000,img:'assets/Annotation 2026-12-18 172906.png',tag:'جدید'},
+
+{
+ id:9,
+ name:'خط زن وی جی آر مدل 906',
+ cat:'ماشین اصلاح',
+ price:6700000,
+ img:'assets/Annotation 2026-12-18 172906.png',
+ images:[
+  'assets/Annotation 2026-12-18 172906.png',
+  'assets/Annotation 2026-12-18 173007.png',
+  'assets/Annotation 2026-12-18 173042.png',
+  'assets/Annotation 2026-12-18 173103.png',
+  'assets/Annotation 2026-12-18 173120.png',
+  'assets/Annotation 2026-12-18 173151.png'
+ ],
+ tag:'جدید'
+},
+
  ];
  let cart=JSON.parse(localStorage.getItem('hb_cart')||'{}'), category='همه';
  const money=n=>Number(n).toLocaleString('fa-IR')+' تومان';
