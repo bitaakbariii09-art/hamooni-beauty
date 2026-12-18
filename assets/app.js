@@ -32,11 +32,27 @@ $(function(){
  function save(){localStorage.setItem('hb_cart',JSON.stringify(cart));renderCart();$('#cartCount').text(Object.values(cart).reduce((a,b)=>a+Number(b),0))}
  function renderProducts(){
   const term=($('#searchInput').val()||'').toLowerCase(), sort=$('#sortSelect').val(), max=Number($('#maxPrice').val()||0), cats=$('.side-category:checked').map(function(){return this.value}).get();
+
   let list=products.filter(p=>(category==='همه'||p.cat===category)&&(!cats.length||cats.includes(p.cat))&&(!max||p.price<=max)&&p.name.toLowerCase().includes(term));
-  if(sort==='low')list.sort((a,b)=>a.price-b.price); if(sort==='high')list.sort((a,b)=>b.price-a.price);
-  $('#productGrid').html(list.map(p=>`<article class="product-card"><div class="product-image"><img loading="lazy" src="${p.img}" alt="${p.name}">${p.tag?`<span class="tag">${p.tag}</span>`:''}</div><div class="product-info"><small>${p.cat}</small><h3>${p.name}</h3><div class="price-row"><b>${money(p.price)}</b></div><button class="add-btn add-to-cart" data-id="${p.id}">افزودن به سبد <span>＋</span></button></div></article>`).join(''));
+
+  if(sort==='low')list.sort((a,b)=>a.price-b.price);
+  if(sort==='high')list.sort((a,b)=>b.price-a.price);
+
+  $('#productGrid').html(list.map(p=>`<article class="product-card product-open" data-id="${p.id}">
+    <div class="product-image">
+      <img loading="lazy" src="${p.img}" alt="${p.name}">
+      ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+    </div>
+    <div class="product-info">
+      <small>${p.cat}</small>
+      <h3>${p.name}</h3>
+      <div class="price-row"><b>${money(p.price)}</b></div>
+      <button class="add-btn add-to-cart" data-id="${p.id}">افزودن به سبد <span>＋</span></button>
+    </div>
+  </article>`).join(''));
+
   $('#emptyState').prop('hidden',list.length>0);
- }
+}
  function renderCart(){
   const entries=Object.entries(cart).filter(([id,q])=>q>0);let total=0;
   if(!entries.length){$('#cartItems').html('<p class="empty-cart">سبد خریدت هنوز خالیه.</p>');}
@@ -54,6 +70,43 @@ $(function(){
  $('#searchInput,#maxPrice').on('input',renderProducts);$('#sortSelect,.side-category').on('change',renderProducts);
  $('#resetFilters').on('click',function(){$('.side-category').prop('checked',false);$('#maxPrice,#searchInput').val('');$('#sortSelect').val('default');category='همه';$('.filter-btn').removeClass('active').first().addClass('active');renderProducts()});
  $('#checkoutForm').on('submit',function(e){e.preventDefault();if(!Object.keys(cart).length){alert('سبد خرید خالی است.');return;}$('#checkoutSuccess').show().text('اطلاعات وارد شد؛ این نسخه نمایشی است و سفارش به فروشنده ارسال نشده است. برای ثبت واقعی سفارش باید سایت به بک‌اند یا سرویس سفارش متصل شود.');});
+ $(document).on('click','.product-open',function(e){
+  if($(e.target).closest('.add-to-cart').length) return;
+
+  const id=$(this).data('id');
+  const p=products.find(x=>x.id==id);
+  if(!p) return;
+
+  const photos=p.images||[p.img];
+
+  $('#productGallery').remove();
+
+  $('body').append(`
+    <div id="productGallery" style="position:fixed;inset:0;background:#0009;z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px">
+      <div style="background:white;border-radius:18px;padding:20px;max-width:500px;width:100%;text-align:center">
+        <button id="closeGallery" style="float:left;border:0;background:#f5e8ed;padding:8px 14px;border-radius:10px">بستن ×</button>
+        <h3>${p.name}</h3>
+        <img id="bigProductImage" src="${photos[0]}" style="width:100%;height:280px;object-fit:contain">
+        <p><b>${money(p.price)}</b></p>
+        <div style="display:flex;gap:8px;overflow-x:auto">
+          ${photos.map((src,i)=>`<img class="gallery-thumb" data-src="${src}" src="${src}" style="width:65px;height:65px;object-fit:cover;border:1px solid #ddd;border-radius:8px;cursor:pointer">`).join('')}
+        </div>
+      </div>
+    </div>
+  `);
+});
+
+$(document).on('click','#closeGallery',function(){
+  $('#productGallery').remove();
+});
+
+$(document).on('click','#productGallery',function(e){
+  if(e.target===this) $(this).remove();
+});
+
+$(document).on('click','.gallery-thumb',function(){
+  $('#bigProductImage').attr('src',$(this).data('src'));
+});
  save();renderProducts();
  
 
