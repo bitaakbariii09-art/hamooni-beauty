@@ -18,7 +18,7 @@
       <span><b>هامونی بیوتی</b><small>ابزار مو و تجهیزات آرایشگاهی</small></span>
     </a>
     <nav><a href="#categories">دسته‌بندی‌ها</a><a href="#brands">برندها</a><a href="#about">درباره ما</a></nav>
-    <a class="header-cta" href="#categories">مشاهده دسته‌ها</a>
+    <div class="header-actions"><a class="header-cta" href="#categories">مشاهده دسته‌ها</a><button class="cart-trigger" id="openCart" type="button" aria-label="باز کردن سبد خرید">سبد خرید <span id="cartCount">۰</span></button></div>
   </header>
 
   <main>
@@ -72,6 +72,12 @@
     </section>
   </main>
 
+  <div class="cart-overlay" id="cartOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سبد خرید" aria-hidden="true" hidden>
+    <div class="cart-head"><div><span class="eyebrow">YOUR SHOPPING BAG</span><h2>سبد خرید</h2></div><button class="cart-close" id="closeCart" type="button" aria-label="بستن سبد خرید">×</button></div>
+    <div class="cart-items" id="cartItems"><p class="cart-empty">سبد خریدت هنوز خالیه.</p></div>
+    <div class="cart-footer"><div class="cart-total-row"><span>مجموع سبد خرید</span><strong id="cartTotal">۰ تومان</strong></div><p class="cart-note" id="cartNote">قیمت‌ها از اطلاعات محصولات در کد سایت خوانده می‌شوند.</p><button class="checkout-btn" id="checkoutBtn" type="button">ثبت سفارش</button></div>
+  </aside>
   <footer><span>© هامونی بیوتی</span><span>ابزار مو و تجهیزات آرایشی و آرایشگاهی</span></footer>
   <script src="assets/app.js"></script>
 </body>

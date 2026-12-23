@@ -1,3 +1,7 @@
+// هامونی بیوتی | فهرست محصولات و سبد خرید
+// قیمت هر محصول را فقط در همین فایل، داخل price وارد کن؛ این فیلد در سایت نمایش داده نمی‌شود.
+// نمونه: price: 1250000  یعنی یک میلیون و دویست و پنجاه هزار تومان.
+
 const brands = [
   ["وال","Wahl"],["کنگ تنک","Kong Tang"],["فیلیپس","Philips"],["رمینگتون","Remington"],
   ["وی جی آر","VGR"],["کیمی","Kemei"],["جیمی","Gemei"],["براون","Braun"],
@@ -20,7 +24,11 @@ const categories = [
 
 const products = [];
 function add(brand, category, models, prefix="ماشین اصلاح") {
-  models.forEach(model => products.push({id:`${brand}-${category}-${model}`.replace(/\s/g,"-"),brand,category,model,name:`${prefix} ${model}`,price:""}));
+  models.forEach(model => products.push({
+    id:`${brand}-${category}-${model}`.replace(/\s/g,"-"),
+    brand, category, model, name:`${prefix} ${model}`,
+    price: 0 // قیمت را اینجا به تومان وارد کن؛ مثلا 1250000
+  }));
 }
 add("وی جی آر","حجم‌زن",["026","199","119","001 بلو","001 معمولی","880C","270","285","006","005","140","166","656","003","678","177","692"],"ماشین اصلاح حجم‌زن");
 add("کیمی","حجم‌زن",["1798","1670","1858A"],"ماشین اصلاح حجم‌زن");
@@ -31,54 +39,41 @@ add("وی جی آر","خط‌زن",["920","906","931","908","901","922","990","9
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 let activeCategory = params.get("category") || "";
-const savedPrices = JSON.parse(localStorage.getItem("hamooniPrices") || "{}");
+let cart = loadCart();
 const categoryGrid = $("categoryGrid"), catalog = $("products"), search = $("searchInput"), brandFilter = $("brandFilter"), sortFilter = $("sortFilter");
-
+const toman = n => `${Number(n||0).toLocaleString("fa-IR")} تومان`;
+function loadCart(){ try{return JSON.parse(localStorage.getItem("hamooniCart")||"[]");}catch(e){return [];} }
+function saveCart(){localStorage.setItem("hamooniCart",JSON.stringify(cart));updateCartUI();}
 function categoryProducts(category) {
   if (category.kind === "volume") return products.filter(p => p.category === "حجم‌زن");
   if (category.kind === "line") return products.filter(p => p.category === "خط‌زن");
   if (category.kind === "sets") return products.filter(p => p.category === "ست ماشین اصلاح");
   return [];
 }
-
 function showCategories() {
-  activeCategory = "";
-  history.pushState({}, "", location.pathname);
+  activeCategory = ""; history.pushState({}, "", location.pathname);
   $("pageTitle").textContent = "دسته‌بندی محصولات";
   $("pageSubtitle").textContent = "برای دیدن محصولات هر گروه، روی تصویر آن بزن.";
-  $("backHome").hidden = true;
-  catalog.hidden = true;
-  categoryGrid.hidden = false;
-  categoryGrid.innerHTML = "";
+  $("backHome").hidden = true; catalog.hidden = true; categoryGrid.hidden = false; categoryGrid.innerHTML = "";
   categories.forEach(cat => {
-    const a = document.createElement("a");
-    a.className = "category-card";
+    const a = document.createElement("a"); a.className = "category-card";
     a.href = `?category=${encodeURIComponent(cat.id)}#products`;
     a.innerHTML = `<div class="category-photo"><img src="${cat.image}" alt="${cat.name}" loading="lazy"><span class="category-arrow">←</span></div><div class="category-card-copy"><h3>${cat.name}</h3><p>${cat.desc}</p><span>مشاهده محصولات</span></div>`;
-    a.addEventListener("click", e => { e.preventDefault(); openCategory(cat.id, true); });
-    categoryGrid.appendChild(a);
+    a.addEventListener("click", e => { e.preventDefault(); openCategory(cat.id, true); }); categoryGrid.appendChild(a);
   });
 }
-
 function openCategory(id, updateUrl=false) {
-  const cat = categories.find(c => c.id === id);
-  if (!cat) return showCategories();
-  activeCategory = id;
-  if (updateUrl) history.pushState({}, "", `?category=${encodeURIComponent(id)}#products`);
-  $("pageTitle").textContent = cat.name;
-  $("pageSubtitle").textContent = cat.desc;
-  $("backHome").hidden = false;
-  categoryGrid.hidden = true;
-  catalog.hidden = false;
+  const cat = categories.find(c => c.id === id); if (!cat) return showCategories();
+  activeCategory = id; if (updateUrl) history.pushState({}, "", `?category=${encodeURIComponent(id)}#products`);
+  $("pageTitle").textContent = cat.name; $("pageSubtitle").textContent = cat.desc;
+  $("backHome").hidden = false; categoryGrid.hidden = true; catalog.hidden = false;
   $("catalogTitle").textContent = `محصولات ${cat.name}`;
   const list = categoryProducts(cat);
-  $("catalogSubtitle").textContent = list.length ? "برند یا مدل را جست‌وجو کن و قیمت را وارد کن." : "فهرست محصولات این دسته در حال تکمیل است.";
+  $("catalogSubtitle").textContent = list.length ? "برند یا مدل را جست‌وجو کن و محصول را به سبد خرید اضافه کن." : "فهرست محصولات این دسته در حال تکمیل است.";
   search.value = ""; brandFilter.value = ""; sortFilter.value = "default";
-  fillBrandFilter(list);
-  renderProducts(list);
+  fillBrandFilter(list); renderProducts(list);
   document.getElementById("categories").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 function fillBrandFilter(list) {
   brandFilter.innerHTML = '<option value="">همه برندها</option>';
   const present = [...new Set(list.map(p=>p.brand))];
@@ -90,13 +85,12 @@ function fillBrandFilter(list) {
   });
   $("brands").hidden = present.length === 0;
 }
-
 function renderProducts(baseList) {
   const q = search.value.trim().toLocaleLowerCase("fa");
   let list = baseList.filter(p => (!q || `${p.name} ${p.brand} ${p.model} ${p.category}`.toLocaleLowerCase("fa").includes(q)) && (!brandFilter.value || p.brand===brandFilter.value));
   if(sortFilter.value==="name") list.sort((a,b)=>a.name.localeCompare(b.name,"fa"));
   if(sortFilter.value==="brand") list.sort((a,b)=>a.brand.localeCompare(b.brand,"fa"));
-  $("resultCount").textContent = `${list.length} محصول`;
+  $("resultCount").textContent = `${list.length.toLocaleString("fa-IR")} محصول`;
   [...$("brandChips").children].forEach(el=>el.classList.toggle("active",el.textContent===brandFilter.value));
   const grid=$("productGrid"); grid.innerHTML="";
   list.forEach(p=>{
@@ -107,14 +101,50 @@ function renderProducts(baseList) {
     const brand=document.createElement("div"); brand.className="product-brand"; brand.textContent=p.brand;
     const title=document.createElement("h3"); title.textContent=p.name;
     const meta=document.createElement("div"); meta.className="product-meta"; meta.innerHTML=`<span>${p.category}</span><span>مدل ${p.model}</span>`;
-    const price=document.createElement("input"); price.className="price-input"; price.type="text"; price.inputMode="numeric"; price.placeholder="قیمت محصول را وارد کنید"; price.value=savedPrices[p.id]||""; price.setAttribute("aria-label",`قیمت ${p.name}`);
-    price.addEventListener("input",()=>{savedPrices[p.id]=price.value;localStorage.setItem("hamooniPrices",JSON.stringify(savedPrices));});
-    info.append(brand,title,meta,price); card.append(visual,info); grid.appendChild(card);
+    const price=document.createElement("div"); price.className="product-price"; price.textContent=p.price>0?toman(p.price):"قیمت به‌زودی اعلام می‌شود";
+    const addBtn=document.createElement("button"); addBtn.className="add-cart-btn"; addBtn.type="button"; addBtn.dataset.productId=p.id; addBtn.textContent="افزودن به سبد خرید";
+    info.append(brand,title,meta,price,addBtn); card.append(visual,info); grid.appendChild(card);
   });
   $("emptyState").hidden = list.length !== 0;
 }
-
+function addToCart(id){
+  const p=products.find(x=>x.id===id); if(!p)return;
+  const found=cart.find(x=>x.id===id); if(found)found.qty+=1; else cart.push({id,qty:1});
+  saveCart(); const btn=document.querySelector(`[data-product-id="${CSS.escape(id)}"]`);
+  if(btn){const old=btn.textContent;btn.textContent="اضافه شد ✓";setTimeout(()=>btn.textContent=old,900);}
+}
+function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart();}
+function removeCartItem(id){cart=cart.filter(x=>x.id!==id);saveCart();}
+function updateCartUI(){
+  const count=cart.reduce((n,x)=>n+x.qty,0);$("cartCount").textContent=count.toLocaleString("fa-IR");
+  const wrap=$("cartItems");wrap.innerHTML="";
+  if(!cart.length){wrap.innerHTML='<p class="cart-empty">سبد خریدت هنوز خالیه.</p>';$ ("cartTotal").textContent=toman(0);$("checkoutBtn").disabled=true;$("cartNote").textContent="برای شروع، یک محصول به سبد خرید اضافه کن.";return;}
+  let total=0,hasUnpriced=false;
+  cart.forEach(item=>{const p=products.find(x=>x.id===item.id);if(!p)return;const price=Number(p.price)||0;total+=price*item.qty;if(!price)hasUnpriced=true;
+    const row=document.createElement("div");row.className="cart-item";
+    const details=document.createElement("div");details.className="cart-item-details";
+    const name=document.createElement("strong");name.textContent=p.name;
+    const sub=document.createElement("small");sub.textContent=`${p.brand} · مدل ${p.model}`;
+    const line=document.createElement("span");line.className="cart-line-price";line.textContent=price?toman(price*item.qty):"قیمت مشخص نشده";
+    details.append(name,sub,line);
+    const controls=document.createElement("div");controls.className="qty-controls";
+    const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","کم کردن تعداد");minus.addEventListener("click",()=>changeQty(item.id,-1));
+    const qty=document.createElement("span");qty.textContent=item.qty.toLocaleString("fa-IR");
+    const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","زیاد کردن تعداد");plus.addEventListener("click",()=>changeQty(item.id,1));
+    const remove=document.createElement("button");remove.type="button";remove.className="remove-item";remove.textContent="حذف";remove.addEventListener("click",()=>removeCartItem(item.id));
+    controls.append(minus,qty,plus,remove);row.append(details,controls);wrap.appendChild(row);
+  });
+  $("cartTotal").textContent=toman(total);
+  $("checkoutBtn").disabled=hasUnpriced;
+  $("cartNote").textContent=hasUnpriced?"برای ثبت سفارش، قیمت محصولات را در کد assets/app.js وارد کن.":"جمع مبلغ بر اساس قیمت‌هایی است که در کد محصولات ثبت کرده‌ای.";
+}
+function openCart(){ $("cartDrawer").hidden=false;$("cartOverlay").hidden=false;$("cartDrawer").setAttribute("aria-hidden","false");document.body.classList.add("cart-open"); }
+function closeCart(){ $("cartDrawer").hidden=true;$("cartOverlay").hidden=true;$("cartDrawer").setAttribute("aria-hidden","true");document.body.classList.remove("cart-open"); }
 $("backHome").addEventListener("click",e=>{e.preventDefault();showCategories();document.getElementById("categories").scrollIntoView({behavior:"smooth"});});
 [search,brandFilter,sortFilter].forEach(el=>el.addEventListener(el===search?"input":"change",()=>{const cat=categories.find(c=>c.id===activeCategory);if(cat)renderProducts(categoryProducts(cat));}));
+$("productGrid").addEventListener("click",e=>{const btn=e.target.closest(".add-cart-btn");if(btn)addToCart(btn.dataset.productId);});
+$("openCart").addEventListener("click",openCart);$("closeCart").addEventListener("click",closeCart);$("cartOverlay").addEventListener("click",closeCart);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+$("checkoutBtn").addEventListener("click",()=>{if(!cart.length)return;alert("سبد خریدت آماده است. برای پرداخت آنلاین، باید درگاه پرداخت فروشگاه به سایت متصل شود.");});
 window.addEventListener("popstate",()=>{const id=new URLSearchParams(location.search).get("category");id?openCategory(id,false):showCategories();});
-if(activeCategory) openCategory(activeCategory,false); else showCategories();
+updateCartUI();if(activeCategory)openCategory(activeCategory,false);else showCategories();
