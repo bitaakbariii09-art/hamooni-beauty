@@ -1,1 +1,120 @@
-const products=[{"id": 1, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "026"}, {"id": 2, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "199"}, {"id": 3, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "119"}, {"id": 4, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "001 بلو"}, {"id": 5, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "001 معمولی"}, {"id": 6, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "880C"}, {"id": 7, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "270"}, {"id": 8, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "285"}, {"id": 9, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "006"}, {"id": 10, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "005"}, {"id": 11, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "140"}, {"id": 12, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "166"}, {"id": 13, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "656"}, {"id": 14, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "003"}, {"id": 15, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "678"}, {"id": 16, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "177"}, {"id": 17, "brand": "VGR", "brandFa": "وی جی آر", "cat": "حجم‌زن", "model": "692"}, {"id": 18, "brand": "Kemei", "brandFa": "کیمی", "cat": "حجم‌زن", "model": "1798"}, {"id": 19, "brand": "Kemei", "brandFa": "کیمی", "cat": "حجم‌زن", "model": "1670"}, {"id": 20, "brand": "Kemei", "brandFa": "کیمی", "cat": "حجم‌زن", "model": "1858A"}, {"id": 21, "brand": "Kemei", "brandFa": "کیمی", "cat": "ست دوتایی", "model": "8529"}, {"id": 22, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "5017"}, {"id": 23, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "5027A"}, {"id": 24, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "2299 پایه‌دار"}, {"id": 25, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "2299"}, {"id": 26, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "1949"}, {"id": 27, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "1745"}, {"id": 28, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "291"}, {"id": 29, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "1730"}, {"id": 30, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "2269"}, {"id": 31, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "2293"}, {"id": 32, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "138"}, {"id": 33, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "889C"}, {"id": 34, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "640C"}, {"id": 35, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "640S2"}, {"id": 36, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "640S3"}, {"id": 37, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "197"}, {"id": 38, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "995"}, {"id": 39, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "196"}, {"id": 40, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "996"}, {"id": 41, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "134"}, {"id": 42, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "879C"}, {"id": 43, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "287"}, {"id": 44, "brand": "Kemei", "brandFa": "کیمی", "cat": "خط‌زن", "model": "656"}, {"id": 45, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "920"}, {"id": 46, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "906"}, {"id": 47, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "931"}, {"id": 48, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "908"}, {"id": 49, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "901"}, {"id": 50, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "922"}, {"id": 51, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "990"}, {"id": 52, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "941"}, {"id": 53, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "989"}, {"id": 54, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "071"}, {"id": 55, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "290"}, {"id": 56, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "965"}, {"id": 57, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "919"}, {"id": 58, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "981"}, {"id": 59, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "955"}, {"id": 60, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "168"}, {"id": 61, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "070"}, {"id": 62, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "030"}, {"id": 63, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "106"}, {"id": 64, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "085"}, {"id": 65, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "228"}, {"id": 66, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "188"}, {"id": 67, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "933"}, {"id": 68, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "937"}, {"id": 69, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "947"}, {"id": 70, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "912"}, {"id": 71, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "972"}, {"id": 72, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "992"}, {"id": 73, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "886T"}, {"id": 74, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "880T"}, {"id": 75, "brand": "VGR", "brandFa": "وی جی آر", "cat": "خط‌زن", "model": "640"}];const brands=[["Wahl", "وال"], ["Kong Tang", "کنگ تنک"], ["Philips", "فیلیپس"], ["Remington", "رمینگتون"], ["VGR", "وی جی آر"], ["Kemei", "کیمی"], ["Gemei", "جیمی"], ["Braun", "براون"], ["BaByliss", "بابلیس"], ["Promax", "پرومکس"], ["Enzo", "انزو"], ["Panasonic", "پاناسونیک"], ["DIB", "دی‌آی‌بی"], ["Moser", "موزر"]];const prices={};let cart=JSON.parse(localStorage.getItem('hb_cart')||'{}');const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const fa=b=>(brands.find(x=>x[0]===b)||[])[1]||b;const name=p=>`${p.cat} مدل ${p.model}`;const money=n=>Number(n).toLocaleString('fa-IR')+' تومان';brands.forEach(([en,faName])=>$('#brandFilter').add(new Option(faName,en)));$('#brandChips').innerHTML=brands.map(([en,faName])=>`<button class="brand-chip" data-brand="${en}">${faName}</button>`).join('');function render(){let term=$('#searchInput').value.trim().toLowerCase(),brand=$('#brandFilter').value,cat=$('#categoryFilter').value,list=products.filter(p=>[p.brand,p.brandFa,fa(p.brand),p.model,p.cat,name(p)].join(' ').toLowerCase().includes(term)&&(brand==='همه'||p.brand===brand)&&(cat==='همه'||p.cat===cat));if($('#sortSelect').value==='name')list.sort((a,b)=>name(a).localeCompare(name(b),'fa'));$('#resultCount').textContent=list.length.toLocaleString('fa-IR')+' مدل';$('#productGrid').innerHTML=list.map(p=>{let price=prices[p.id]||'';return `<article class="product-card"><div class="visual"><img loading="lazy" src="assets/product-placeholder.svg" alt="تصویر نمونه ابزار اصلاح"><span class="photo-note">تصویر مدل در انتظار بارگذاری</span></div><div class="product-info"><span class="product-brand">${p.brandFa} · ${p.brand}</span><h3>${name(p)}</h3><div class="meta"><span>${p.cat}</span><span>کد: ${p.model}</span></div><div class="price-line"><label>قیمت فروش</label><span class="price-empty">برای درج قیمت</span><span>تومان</span></div><button class="add-btn" data-add="${p.id}" disabled>به‌زودی</button></div></article>`}).join('');$('#emptyState').hidden=list.length>0}function savePrice(){localStorage.setItem('hb_prices',JSON.stringify(prices))}function renderCart(){let entries=Object.entries(cart).filter(([id,q])=>q>0),total=0;if(!entries.length)$('#cartItems').innerHTML='<p>سبد خرید خالی است.</p>';else $('#cartItems').innerHTML=entries.map(([id,q])=>{let p=products.find(x=>x.id===+id);if(!p)return '';total+=(+prices[id]||0)*q;return `<div class="cart-row"><img src="assets/product-placeholder.svg"><div class="details"><b>${fa(p.brand)} · ${name(p)}</b><br>${money(prices[id])} · تعداد ${q}</div><button class="remove" data-remove="${id}">حذف</button></div>`}).join('');$('#cartTotal').textContent=money(total);$('#cartCount').textContent=entries.reduce((a,[,q])=>a+q,0).toLocaleString('fa-IR');localStorage.setItem('hb_cart',JSON.stringify(cart))}$('#productGrid').addEventListener('click',e=>{let b=e.target.closest('[data-add]');if(!b)return;let id=b.dataset.add;if(!prices[id])return;cart[id]=(cart[id]||0)+1;renderCart();$('#cartDrawer').classList.add('open')});$('#productGrid').addEventListener('change',e=>{if(e.target.matches('.price-input'))renderCart()});$('#brandFilter').addEventListener('change',render);$('#categoryFilter').addEventListener('change',render);$('#searchInput').addEventListener('input',render);$('#sortSelect').addEventListener('change',render);$('#clearSearch').addEventListener('click',()=>{$('#searchInput').value='';$('#brandFilter').value='همه';$('#categoryFilter').value='همه';render()});$('#brandChips').addEventListener('click',e=>{let b=e.target.closest('[data-brand]');if(!b)return;$('#brandFilter').value=b.dataset.brand;$$('.brand-chip').forEach(x=>x.classList.toggle('active',x===b));render();$('#catalog').scrollIntoView({behavior:'smooth'})});$('#showAll').addEventListener('click',()=>{$('#searchInput').value='';$('#brandFilter').value='همه';$('#categoryFilter').value='همه';render()});$('#openCart').addEventListener('click',()=>$('#cartDrawer').classList.add('open'));$('#closeCart').addEventListener('click',()=>$('#cartDrawer').classList.remove('open'));$('#cartDrawer').addEventListener('click',e=>{if(e.target.id==='cartDrawer')$('#cartDrawer').classList.remove('open')});$('#cartItems').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(b){delete cart[b.dataset.remove];renderCart()}});$('.menu-toggle').addEventListener('click',()=>$('.nav').classList.toggle('open'));$$('.nav a').forEach(a=>a.addEventListener('click',()=>$('.nav').classList.remove('open')));render();renderCart();
+const brands = [
+  ["وال","Wahl"],["کنگ تنک","Kong Tang"],["فیلیپس","Philips"],["رمینگتون","Remington"],
+  ["وی جی آر","VGR"],["کیمی","Kemei"],["جیمی","Gemei"],["براون","Braun"],
+  ["بابلیس","BaByliss"],["پرومکس","Promax"],["انزو","Enzo"],["پاناسونیک","Panasonic"],
+  ["دی ای بی","DIB"],["موزر","Moser"]
+];
+
+const categories = [
+  {id:"hair-dryer",name:"سشوار",desc:"سشوارهای خانگی و حرفه‌ای",image:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=900&q=85",kind:"general"},
+  {id:"straightener",name:"اتو مو",desc:"اتو مو و صاف‌کننده‌های حرفه‌ای",image:"https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=900&q=85",kind:"general"},
+  {id:"curler",name:"فرکننده و کرلی مو",desc:"فرکننده، بابلیس و ابزار حالت‌دهی",image:"https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&q=85",kind:"general"},
+  {id:"hot-brush",name:"برس حرارتی و حالت‌دهنده",desc:"برس‌های برقی و ابزار حالت‌دهنده",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",kind:"general"},
+  {id:"volume",name:"ماشین اصلاح و حجم‌زن",desc:"مدل‌های حجم‌زن و ماشین اصلاح",image:"https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85",kind:"volume"},
+  {id:"line",name:"خط‌زن و صفرزن",desc:"خط‌زن‌های دقیق و حرفه‌ای",image:"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85",kind:"line"},
+  {id:"shaver",name:"شیور و ریش‌تراش",desc:"ابزار اصلاح و مرتب‌سازی",image:"https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=900&q=85",kind:"general"},
+  {id:"salon",name:"تجهیزات آرایشگاهی",desc:"ابزار و لوازم موردنیاز سالن",image:"https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85",kind:"general"},
+  {id:"sheglam",name:"ابزار آرایشی SHEGLAM",desc:"ابزارهای زیبایی و آرایش",image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",kind:"general"},
+  {id:"sets",name:"ست‌های ماشین اصلاح",desc:"ست‌های دوتایی و چندتکه",image:"https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85",kind:"sets"}
+];
+
+const products = [];
+function add(brand, category, models, prefix="ماشین اصلاح") {
+  models.forEach(model => products.push({id:`${brand}-${category}-${model}`.replace(/\s/g,"-"),brand,category,model,name:`${prefix} ${model}`,price:""}));
+}
+add("وی جی آر","حجم‌زن",["026","199","119","001 بلو","001 معمولی","880C","270","285","006","005","140","166","656","003","678","177","692"],"ماشین اصلاح حجم‌زن");
+add("کیمی","حجم‌زن",["1798","1670","1858A"],"ماشین اصلاح حجم‌زن");
+add("کیمی","ست ماشین اصلاح",["8529"],"ست ماشین اصلاح");
+add("کیمی","خط‌زن",["5017","5027A","2299 پایه‌دار","2299","1949","1745","291","1730","2269","2293","138","889C","640C","640S2","640S3","197 و 995","196 و 996","134","879C","287","656"],"ماشین اصلاح خط‌زن");
+add("وی جی آر","خط‌زن",["920","906","931","908","901","922","990","941","989","071","290","965","919","981","955","168","070","030","106","085","228","188","933","937","947","912","972","992","886T","880T","640"],"ماشین اصلاح خط‌زن");
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+let activeCategory = params.get("category") || "";
+const savedPrices = JSON.parse(localStorage.getItem("hamooniPrices") || "{}");
+const categoryGrid = $("categoryGrid"), catalog = $("products"), search = $("searchInput"), brandFilter = $("brandFilter"), sortFilter = $("sortFilter");
+
+function categoryProducts(category) {
+  if (category.kind === "volume") return products.filter(p => p.category === "حجم‌زن");
+  if (category.kind === "line") return products.filter(p => p.category === "خط‌زن");
+  if (category.kind === "sets") return products.filter(p => p.category === "ست ماشین اصلاح");
+  return [];
+}
+
+function showCategories() {
+  activeCategory = "";
+  history.pushState({}, "", location.pathname);
+  $("pageTitle").textContent = "دسته‌بندی محصولات";
+  $("pageSubtitle").textContent = "برای دیدن محصولات هر گروه، روی تصویر آن بزن.";
+  $("backHome").hidden = true;
+  catalog.hidden = true;
+  categoryGrid.hidden = false;
+  categoryGrid.innerHTML = "";
+  categories.forEach(cat => {
+    const a = document.createElement("a");
+    a.className = "category-card";
+    a.href = `?category=${encodeURIComponent(cat.id)}#products`;
+    a.innerHTML = `<div class="category-photo"><img src="${cat.image}" alt="${cat.name}" loading="lazy"><span class="category-arrow">←</span></div><div class="category-card-copy"><h3>${cat.name}</h3><p>${cat.desc}</p><span>مشاهده محصولات</span></div>`;
+    a.addEventListener("click", e => { e.preventDefault(); openCategory(cat.id, true); });
+    categoryGrid.appendChild(a);
+  });
+}
+
+function openCategory(id, updateUrl=false) {
+  const cat = categories.find(c => c.id === id);
+  if (!cat) return showCategories();
+  activeCategory = id;
+  if (updateUrl) history.pushState({}, "", `?category=${encodeURIComponent(id)}#products`);
+  $("pageTitle").textContent = cat.name;
+  $("pageSubtitle").textContent = cat.desc;
+  $("backHome").hidden = false;
+  categoryGrid.hidden = true;
+  catalog.hidden = false;
+  $("catalogTitle").textContent = `محصولات ${cat.name}`;
+  const list = categoryProducts(cat);
+  $("catalogSubtitle").textContent = list.length ? "برند یا مدل را جست‌وجو کن و قیمت را وارد کن." : "فهرست محصولات این دسته در حال تکمیل است.";
+  search.value = ""; brandFilter.value = ""; sortFilter.value = "default";
+  fillBrandFilter(list);
+  renderProducts(list);
+  document.getElementById("categories").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function fillBrandFilter(list) {
+  brandFilter.innerHTML = '<option value="">همه برندها</option>';
+  const present = [...new Set(list.map(p=>p.brand))];
+  brands.filter(([fa])=>present.includes(fa)).forEach(([fa])=>brandFilter.add(new Option(fa,fa)));
+  const chips = $("brandChips"); chips.innerHTML = "";
+  brands.filter(([fa])=>present.includes(fa)).forEach(([fa])=>{
+    const b=document.createElement("button"); b.className="chip"; b.type="button"; b.textContent=fa;
+    b.addEventListener("click",()=>{brandFilter.value=brandFilter.value===fa?"":fa;renderProducts(list);}); chips.appendChild(b);
+  });
+  $("brands").hidden = present.length === 0;
+}
+
+function renderProducts(baseList) {
+  const q = search.value.trim().toLocaleLowerCase("fa");
+  let list = baseList.filter(p => (!q || `${p.name} ${p.brand} ${p.model} ${p.category}`.toLocaleLowerCase("fa").includes(q)) && (!brandFilter.value || p.brand===brandFilter.value));
+  if(sortFilter.value==="name") list.sort((a,b)=>a.name.localeCompare(b.name,"fa"));
+  if(sortFilter.value==="brand") list.sort((a,b)=>a.brand.localeCompare(b.brand,"fa"));
+  $("resultCount").textContent = `${list.length} محصول`;
+  [...$("brandChips").children].forEach(el=>el.classList.toggle("active",el.textContent===brandFilter.value));
+  const grid=$("productGrid"); grid.innerHTML="";
+  list.forEach(p=>{
+    const card=document.createElement("article"); card.className="product-card";
+    const visual=document.createElement("div"); visual.className="product-visual";
+    visual.innerHTML=`<div class="tool-shape" aria-hidden="true"></div><span class="model-mark">${p.brand.toUpperCase()}</span>`;
+    const info=document.createElement("div"); info.className="product-info";
+    const brand=document.createElement("div"); brand.className="product-brand"; brand.textContent=p.brand;
+    const title=document.createElement("h3"); title.textContent=p.name;
+    const meta=document.createElement("div"); meta.className="product-meta"; meta.innerHTML=`<span>${p.category}</span><span>مدل ${p.model}</span>`;
+    const price=document.createElement("input"); price.className="price-input"; price.type="text"; price.inputMode="numeric"; price.placeholder="قیمت محصول را وارد کنید"; price.value=savedPrices[p.id]||""; price.setAttribute("aria-label",`قیمت ${p.name}`);
+    price.addEventListener("input",()=>{savedPrices[p.id]=price.value;localStorage.setItem("hamooniPrices",JSON.stringify(savedPrices));});
+    info.append(brand,title,meta,price); card.append(visual,info); grid.appendChild(card);
+  });
+  $("emptyState").hidden = list.length !== 0;
+}
+
+$("backHome").addEventListener("click",e=>{e.preventDefault();showCategories();document.getElementById("categories").scrollIntoView({behavior:"smooth"});});
+[search,brandFilter,sortFilter].forEach(el=>el.addEventListener(el===search?"input":"change",()=>{const cat=categories.find(c=>c.id===activeCategory);if(cat)renderProducts(categoryProducts(cat));}));
+window.addEventListener("popstate",()=>{const id=new URLSearchParams(location.search).get("category");id?openCategory(id,false):showCategories();});
+if(activeCategory) openCategory(activeCategory,false); else showCategories();

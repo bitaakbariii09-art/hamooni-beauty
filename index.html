@@ -1,8 +1,78 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>هامونی بیوتی | تجهیزات آرایشگاهی</title><meta name="description" content="فروشگاه ابزار و تجهیزات آرایشگاهی هامونی بیوتی"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"></head><body>
-<div class="topbar">هامونی بیوتی <span>انتخاب ابزار حرفه‌ای، با خیال آسوده</span></div><header class="header" id="home"><a class="brand" href="#home"><img src="assets/hamooni-logo.jpg" alt="لوگوی هامونی"><span><b>هامونی بیوتی</b><small>تجهیزات آرایشگاهی و زیبایی</small></span></a><button class="menu-toggle">☰</button><nav class="nav"><a href="#home">خانه</a><a href="#catalog">فروشگاه</a><a href="#brands">برندها</a><a href="#about">درباره ما</a><a href="#contact">تماس</a></nav><button class="cart-trigger" id="openCart">سبد خرید <span id="cartCount">۰</span></button></header>
-<main><section class="hero"><div><span class="eyebrow">HAMOONI BEAUTY · PROFESSIONAL TOOLS</span><h1>ابزار درست،<br><em>نتیجه‌ای حرفه‌ای.</em></h1><p>برندها و مدل‌های متنوع ابزار آرایشگاهی را یک‌جا ببین، جست‌وجو کن و انتخابت را راحت‌تر انجام بده.</p><a class="hero-btn" href="#catalog">مشاهده محصولات ←</a><div class="hero-points">✦ تنوع برند و مدل　 ✦ انتخاب آسان　 ✦ مناسب سالن و خانه</div></div><div class="hero-art"><div class="orbit"></div><div class="monogram">HB</div><small>BEAUTY TOOLS</small></div></section>
-<section class="search-panel"><div><b>دنبال چه محصولی هستی؟</b><small>نام محصول، مدل یا برند را جست‌وجو کن</small></div><input id="searchInput" type="search" placeholder="مثلاً VGR 920 یا فیلیپس..."><select id="brandFilter"><option value="همه">همه برندها</option></select><select id="categoryFilter"><option value="همه">همه دسته‌ها</option><option>حجم‌زن</option><option>خط‌زن</option><option>ست دوتایی</option></select><button id="clearSearch">پاک‌کردن</button></section>
-<section class="section" id="brands"><div class="section-head"><div><span class="eyebrow">FIND YOUR BRAND</span><h2>برند موردعلاقه‌ات را انتخاب کن</h2></div><p>برای دیدن مدل‌های هر برند روی نام آن بزن.</p></div><div class="brand-chips" id="brandChips"></div></section>
-<section class="section catalog" id="catalog"><div class="section-head"><div><span class="eyebrow">THE HAMOONI COLLECTION</span><h2>محصولات فروشگاه</h2></div><div class="catalog-tools"><span id="resultCount"></span><select id="sortSelect"><option value="default">مرتب‌سازی پیش‌فرض</option><option value="name">نام محصول</option></select></div></div><div class="intro"><b>ابزارهای اصلاح و پیرایش</b><span>مدل‌ها را بر اساس برند، نوع دستگاه یا شماره مدل پیدا کن.</span></div><div class="product-grid" id="productGrid"></div><div class="empty" id="emptyState" hidden><b>محصولی با این فیلتر پیدا نشد.</b><button id="showAll">نمایش همه محصولات</button></div></section>
-<section class="promo"><span class="promo-star">✦</span><div><span class="eyebrow">A BETTER WAY TO CHOOSE</span><h2>انتخاب مطمئن‌تر، از شناخت بهتر شروع می‌شود.</h2><p>مدل‌ها را جست‌وجو کن، برندها را کنار هم ببین و قیمت را پیش از خرید بررسی کن.</p></div><a href="#catalog">رفتن به محصولات ←</a></section><section class="about" id="about"><div><span class="eyebrow">ABOUT HAMOONI</span><h2>همراه انتخاب‌های حرفه‌ای</h2></div><p>هامونی بیوتی فضایی مرتب برای پیدا کردن برندها و مدل‌های ابزار و تجهیزات آرایشگاهی فراهم می‌کند.</p></section><section class="contact" id="contact"><div><span class="eyebrow">STAY CONNECTED</span><h2>در ارتباط باشیم</h2><p>راه‌های ارتباطی فروشگاه در این قسمت قرار می‌گیرند.</p></div><div class="contact-card"><b>هامونی بیوتی</b><span>تجهیزات آرایشگاهی و زیبایی</span><small>اطلاعات تماس بعداً تکمیل می‌شود.</small></div></section></main><footer><b>هامونی بیوتی ✦</b><span>© تمامی حقوق برای هامونی بیوتی محفوظ است.</span><a href="#home">بازگشت به بالا ↑</a></footer>
-<div class="drawer" id="cartDrawer"><section class="drawer-panel"><button class="close" id="closeCart">×</button><span class="eyebrow">YOUR BAG</span><h2>سبد خرید</h2><div id="cartItems"></div><div class="total"><span>جمع کل</span><b id="cartTotal">۰ تومان</b></div><p class="note">این سبد نمایشی است و هنوز به درگاه پرداخت یا سامانه ثبت سفارش متصل نیست.</p></section></div><script src="assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8eeeb">
+  <meta name="description" content="هامونی بیوتی؛ فروشگاه ابزار مو و تجهیزات آرایشی و آرایشگاهی">
+  <title>هامونی بیوتی | ابزار مو و تجهیزات آرایشگاهی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="صفحه اصلی هامونی بیوتی">
+      <img src="assets/hamooni-logo.jpg" alt="لوگوی هامونی بیوتی" onerror="this.style.display='none'">
+      <span><b>هامونی بیوتی</b><small>ابزار مو و تجهیزات آرایشگاهی</small></span>
+    </a>
+    <nav><a href="#categories">دسته‌بندی‌ها</a><a href="#brands">برندها</a><a href="#about">درباره ما</a></nav>
+    <a class="header-cta" href="#categories">مشاهده دسته‌ها</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <span class="eyebrow">HAMOONI BEAUTY · PROFESSIONAL TOOLS</span>
+        <h1>ابزار حرفه‌ای مو،<br><em>برای انتخابی آسان‌تر</em></h1>
+        <p>دسته‌بندی موردنظرت را انتخاب کن، برند و مدل را جست‌وجو کن و محصولات را مرتب ببین.</p>
+        <a class="primary-btn" href="#categories">انتخاب دسته‌بندی <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-label="ابزار حرفه‌ای زیبایی">
+        <div class="art-circle"></div>
+        <div class="art-card art-card-one"><span>PRO</span><b>HAIR TOOLS</b><small>BEAUTY EQUIPMENT</small></div>
+        <div class="art-card art-card-two"><span>HB</span><b>HAMOONI</b><small>BEAUTY STORE</small></div>
+        <div class="sparkle">✦</div><div class="sparkle s2">✧</div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="امکانات فروشگاه">
+      <div><span>✦</span><b>دسته‌بندی جداگانه</b><small>هر گروه در صفحه خودش</small></div>
+      <div><span>⌕</span><b>جست‌وجوی مدل و برند</b><small>پیدا کردن سریع محصول</small></div>
+      <div><span>♡</span><b>مدیریت قیمت</b><small>امکان وارد کردن قیمت دلخواه</small></div>
+    </section>
+
+    <section class="category-section" id="categories">
+      <div class="section-heading">
+        <div><span class="eyebrow">SHOP BY CATEGORY</span><h2 id="pageTitle">دسته‌بندی محصولات</h2><p class="section-subtitle" id="pageSubtitle">برای دیدن محصولات هر گروه، روی تصویر آن بزن.</p></div>
+        <a class="back-home" id="backHome" href="./" hidden>← بازگشت به دسته‌بندی‌ها</a>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="catalog" id="products" hidden>
+      <div class="section-heading">
+        <div><span class="eyebrow">PRODUCT COLLECTION</span><h2 id="catalogTitle">محصولات</h2><p class="section-subtitle" id="catalogSubtitle">جست‌وجو و فیلتر محصولات این دسته</p></div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="جست‌وجوی نام محصول، مدل یا برند..." autocomplete="off"></label>
+        <select id="brandFilter" aria-label="فیلتر برند"><option value="">همه برندها</option></select>
+        <select id="sortFilter" aria-label="مرتب‌سازی"><option value="default">مرتب‌سازی: پیش‌فرض</option><option value="name">نام محصول</option><option value="brand">برند</option></select>
+      </div>
+      <div class="brand-chips" id="brands"><span>برندها:</span><div id="brandChips"></div></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>برای این دسته هنوز محصولی ثبت نشده است. می‌توانیم فهرست مدل‌های این بخش را در مرحله بعد اضافه کنیم.</div>
+    </section>
+
+    <section class="promo" id="about">
+      <div><span class="eyebrow">HAMOONI BEAUTY</span><h2>ابزار مناسب خودت را<br>راحت‌تر پیدا کن.</h2><p>از دسته‌بندی‌ها وارد شو و با جست‌وجوی برند یا مدل، محصول موردنظرت را پیدا کن.</p></div>
+      <a href="#categories" class="light-btn">دیدن دسته‌بندی‌ها ←</a>
+    </section>
+  </main>
+
+  <footer><span>© هامونی بیوتی</span><span>ابزار مو و تجهیزات آرایشی و آرایشگاهی</span></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
